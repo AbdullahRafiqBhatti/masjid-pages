@@ -9,7 +9,7 @@ const { DatabaseSync } = require('node:sqlite');
 const adhan = require('adhan');
 
 const PORT = +process.env.PORT || 3000;
-const SITE = (process.env.SITE_URL || `http://localhost:${PORT}`).replace(/\/$/, '');
+const SITE = (process.env.SITE_URL || process.env.RENDER_EXTERNAL_URL || `http://localhost:${PORT}`).replace(/\/$/, '');
 const HOST = SITE.replace(/^https?:\/\//, '');
 const db = new DatabaseSync(process.env.DB_PATH || path.join(__dirname, 'masjids.db'));
 db.exec(`CREATE TABLE IF NOT EXISTS masjids(
@@ -399,3 +399,5 @@ const server = http.createServer(async (req, res) => {
   }
 });
 server.listen(PORT, () => console.log(`Masjid pages running at ${SITE}`));
+// close the database cleanly when the host restarts or redeploys
+for (const sig of ['SIGTERM', 'SIGINT']) process.on(sig, () => { server.close(); db.close(); process.exit(0); });

@@ -28,8 +28,27 @@ Env vars: `PORT` (3000), `SITE_URL` (used in short links and the sitemap), `DB_P
 
 ## Deploy
 
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/AbdullahRafiqBhatti/masjid-pages)
+
+### Render (easiest)
+
+1. Click the button above, sign in to Render with GitHub, and press **Apply**.
+   `render.yaml` sets up the web service and a 1 GB disk for the database
+   (Starter plan, about $7/month plus $0.25/month for the disk).
+2. When asked for `SITE_URL`, enter your domain (`https://example.com`), or leave it empty for now
+   to use the free `masjid-pages.onrender.com` address.
+3. Custom domain: in the service, open **Settings → Custom Domains**, add your domain, and add the
+   DNS records Render shows at your domain registrar. HTTPS is automatic. Then set `SITE_URL`
+   in **Environment** to `https://yourdomain.com` so short links and QR codes use it.
+4. Every push to `main` redeploys automatically. The database on the disk is kept.
+
+Backups: Render snapshots the disk daily. To download a copy, use the service's **Shell** tab
+or **Disks → Snapshots**.
+
+### Any other host
+
 Any small VPS works: run `npm start` behind Caddy or nginx for HTTPS, and back up `masjids.db`.
-On Render, Railway or Fly.io, attach a persistent disk and point `DB_PATH` at it.
+On Railway or Fly.io, attach a persistent disk and point `DB_PATH` at it.
 
 ## Notes
 
