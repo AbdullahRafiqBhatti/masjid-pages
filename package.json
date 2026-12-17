@@ -13,6 +13,6 @@
     "qrcode-generator": "^1.4.4"
   },
   "engines": {
-    "node": ">=22.5"
+    "node": ">=22.13"
   }
 }

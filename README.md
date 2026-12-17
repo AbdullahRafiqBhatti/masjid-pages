@@ -17,7 +17,11 @@ schema.org `Mosque` data, sitemap.xml.
 
 ## Run
 
-Requires Node 22.5+ (uses built-in SQLite). One dependency-light process, one database file.
+**Windows, easiest:** install Node.js (LTS) from nodejs.org, download this repo as a ZIP
+(green **Code** button → **Download ZIP**), unzip it, and double-click `start-windows.bat`.
+Your browser opens at http://localhost:3000.
+
+Requires Node 22.13+ (uses built-in SQLite). One dependency-light process, one database file.
 
 ```bash
 npm install
